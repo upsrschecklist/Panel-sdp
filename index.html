@@ -9,7 +9,6 @@
     <!-- BAGIAN CSS (PENGATURAN TAMPILAN MEWAH)     -->
     <!-- ========================================== -->
     <style>
-        /* Variabel Warna Tema Premium (Teal & Gold) */
         :root {
             --primary: #0f766e;         
             --primary-dark: #115e59;    
@@ -25,7 +24,6 @@
             --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04);
             --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.06);
             --shadow-lg: 0 15px 35px rgba(15, 23, 42, 0.08);
-            --shadow-glow: 0 0 15px rgba(15, 118, 110, 0.2);
             --radius-md: 14px;
             --radius-lg: 24px;
         }
@@ -34,16 +32,16 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
             background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); 
             margin: 0; 
-            padding: 20px; 
+            padding: 16px; 
             color: var(--text-main); 
             min-height: 100vh;
         }
 
         .container { 
-            max-width: 700px; 
-            margin: 20px auto; 
+            max-width: 740px; 
+            margin: 14px auto; 
             background: var(--bg-card); 
-            padding: 40px 35px; 
+            padding: 34px 26px; 
             border-radius: var(--radius-lg); 
             box-shadow: var(--shadow-lg); 
             border: 1px solid rgba(255, 255, 255, 0.8);
@@ -51,8 +49,8 @@
         
         .app-header { 
             text-align: center; 
-            margin-bottom: 35px; 
-            padding-bottom: 25px; 
+            margin-bottom: 26px; 
+            padding-bottom: 20px; 
             border-bottom: 1px solid var(--border-color); 
         }
         .app-header h2 { 
@@ -68,7 +66,7 @@
             background: linear-gradient(90deg, var(--primary-dark), var(--primary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin: 0 0 16px 0; 
+            margin: 0 0 14px 0; 
             font-weight: 800; 
             letter-spacing: -0.5px;
         }
@@ -89,7 +87,7 @@
         
         .tab-gedung { 
             display: flex; 
-            margin-bottom: 30px; 
+            margin-bottom: 22px; 
             background: #f8fafc; 
             padding: 6px; 
             border-radius: 16px; 
@@ -98,7 +96,7 @@
         }
         .tab-btn { 
             flex: 1; 
-            padding: 14px; 
+            padding: 13px 12px; 
             background: transparent; 
             border: none; 
             font-size: 14px; 
@@ -115,17 +113,17 @@
             box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3); 
         }
 
-        .form-group { margin-bottom: 22px; }
+        .form-group { margin-bottom: 18px; }
         label { 
             font-weight: 700; 
             display: block; 
-            margin-bottom: 8px; 
+            margin-bottom: 7px; 
             font-size: 13.5px; 
             color: var(--text-main); 
         }
         input[type="text"], input[type="date"], input[type="time"], input[type="number"], input[type="month"], select, textarea { 
             width: 100%; 
-            padding: 14px 16px; 
+            padding: 12px 14px; 
             border: 1.5px solid var(--border-color); 
             border-radius: var(--radius-md); 
             box-sizing: border-box; 
@@ -133,7 +131,7 @@
             font-family: inherit; 
             background: #f8fafc; 
             color: var(--text-main);
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
         input:focus, select:focus, textarea:focus { 
             border-color: var(--primary); 
@@ -141,8 +139,6 @@
             outline: none; 
             box-shadow: 0 0 0 4px var(--primary-light); 
         }
-        .row-group { display: flex; gap: 16px; }
-        .row-group > div { flex: 1; }
 
         .toggle-unlock { 
             display: inline-flex; 
@@ -151,356 +147,342 @@
             font-size: 12px; 
             color: var(--accent); 
             font-weight: 700; 
-            margin-top: 10px; 
+            margin-bottom: 16px; 
             cursor: pointer;
             background: #fffbeb;
-            padding: 6px 12px;
-            border-radius: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
             border: 1px solid #fef3c7;
         }
         .toggle-unlock input { width: auto; accent-color: var(--accent); }
 
-        .sdp-grid-container { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
-            gap: 12px; 
-            margin-bottom: 10px; 
-        }
-        .sdp-card-option { 
-            background: #ffffff; 
-            border: 2px solid var(--border-color); 
-            border-radius: var(--radius-md); 
-            padding: 16px 12px; 
-            text-align: center; 
-            cursor: pointer; 
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: center; 
-            align-items: center; 
-            position: relative; 
-        }
-        .sdp-card-option:hover { 
-            border-color: var(--primary-dark); 
-            background: var(--primary-light); 
-            transform: translateY(-2px);
-        }
-        .sdp-card-option.checked-done { 
-            background: #f1f5f9; 
-            border-color: #cbd5e1; 
-            opacity: 0.6; 
-        }
-        .sdp-card-option.selected { 
-            border: 2px solid var(--primary) !important; 
-            background: var(--primary-light) !important; 
-            box-shadow: var(--shadow-glow) !important; 
-            opacity: 1 !important; 
-            transform: translateY(-4px) scale(1.02); 
-            z-index: 2;
-        }
-
-        .sdp-card-title { 
-            font-size: 13px; 
-            font-weight: 800; 
-            color: var(--text-main); 
-            margin-bottom: 8px; 
-        }
-        .sdp-card-badge { 
-            font-size: 11px; 
-            font-weight: 700; 
-            padding: 4px 10px; 
-            border-radius: 20px; 
-            background: var(--border-color); 
-            color: var(--text-muted); 
-            transition: 0.2s;
-        }
-        .sdp-card-option.checked-done .sdp-card-badge { 
-            background: var(--success); 
-            color: white; 
-        }
-        .sdp-card-option.selected .sdp-card-badge { 
-            background: var(--primary) !important; 
-            color: white !important; 
-        }
-        .sdp-card-option.selected .sdp-card-title {
-            color: var(--primary-dark);
-        }
-
-        @keyframes fadeInScale { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes fadeInScale { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
         .all-done-container { 
-            grid-column: 1 / -1; 
             background: linear-gradient(135deg, var(--primary-light) 0%, #ccfbf1 100%); 
             border: 2px dashed var(--primary); 
             border-radius: var(--radius-lg); 
-            padding: 30px 20px; 
+            padding: 28px 20px; 
             text-align: center; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center; 
-            animation: fadeInScale 0.5s ease;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            animation: fadeInScale 0.4s ease;
         }
-        .all-done-icon { font-size: 36px; margin-bottom: 15px; background: white; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: var(--shadow-md); }
-        .all-done-title { color: var(--primary-dark); font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .all-done-icon { font-size: 34px; margin-bottom: 12px; background: white; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: var(--shadow-md); }
+        .all-done-title { color: var(--primary-dark); font-size: 18px; font-weight: 800; margin-bottom: 6px; }
         .all-done-text { color: var(--text-muted); font-size: 13px; line-height: 1.6; }
-        .all-done-text b { color: var(--primary-dark); }
-        .all-done-hint { margin-top: 12px; font-size: 11px; color: var(--accent); font-weight: 700;}
 
-        /* --- STYLING BUKTI FOTO (SIMPEL) --- */
-        .simple-photo-buttons {
+        /* --- STYLING DAFTAR PANEL --- */
+        .batch-toolbar {
             display: flex;
-            gap: 12px;
-            margin-bottom: 5px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--primary-light);
+            border: 1px solid #99f6e4;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            margin-bottom: 14px;
         }
+        .btn-copy-first {
+            background: white;
+            color: var(--primary-dark);
+            border: 1.5px solid var(--primary);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-copy-first:hover { background: var(--primary); color: white; }
+
+        .helper-note {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .batch-panel-card {
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            margin-bottom: 16px;
+            background: #ffffff;
+            box-shadow: var(--shadow-sm);
+            transition: border-color 0.25s, background-color 0.25s;
+        }
+        .batch-panel-card.ready-to-save {
+            border-color: var(--primary);
+            background: #fafffe;
+        }
+        .batch-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .batch-panel-title { font-size: 15px; font-weight: 800; color: var(--primary-dark); }
+        .ready-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #f1f5f9;
+            color: #64748b;
+        }
+        .ready-badge.siap {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .batch-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .batch-mini-grid label { font-size: 12px; margin-bottom: 5px; }
+        .batch-mini-grid input, .batch-mini-grid select { padding: 10px 12px; font-size: 13px; }
+
+        /* --- STYLING BUKTI FOTO --- */
+        .simple-photo-buttons { display: flex; gap: 10px; margin-bottom: 5px; }
         .btn-photo {
             flex: 1;
             background: white;
             border: 1px solid var(--border-color);
-            padding: 16px 10px;
+            padding: 12px 10px;
             border-radius: var(--radius-md);
             text-align: center;
             font-size: 11px;
             font-weight: 800;
             color: var(--text-main);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             box-shadow: var(--shadow-sm);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
         }
         .btn-photo:hover {
             background: var(--primary-light);
             border-color: var(--primary);
             color: var(--primary-dark);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
         }
-        .photo-status-text {
-            font-size: 12px; 
-            color: var(--text-muted); 
-            font-style: italic; 
-            margin-top: 8px;
-            display: block;
-        }
+        .photo-status-text { font-size: 12px; color: var(--text-muted); font-style: italic; margin-top: 6px; display: block; }
 
         .preview-container { 
-            display: none; 
-            margin-top: 12px; 
-            position: relative; 
-            border-radius: var(--radius-md); 
-            overflow: hidden; 
-            border: 1px solid var(--border-color); 
-            max-height: 220px; 
-            background: #0f172a; 
-            text-align: center; 
+            display: none; margin-top: 10px; position: relative; border-radius: var(--radius-md); 
+            overflow: hidden; border: 1px solid var(--border-color); max-height: 220px; 
+            background: #0f172a; text-align: center; 
         }
         .preview-container img { max-width: 100%; max-height: 220px; object-fit: contain; }
         .btn-remove-foto { 
-            position: absolute; top: 10px; right: 10px; 
+            position: absolute; top: 8px; right: 8px; 
             background: rgba(225, 29, 72, 0.9); color: white; 
-            border: none; border-radius: 50%; width: 32px; height: 32px; 
+            border: none; border-radius: 50%; width: 30px; height: 30px; 
             font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; 
-            box-shadow: var(--shadow-sm); transition: 0.2s;
         }
-        .btn-remove-foto:hover { background: var(--danger); transform: scale(1.1); }
 
         button.btn-submit { 
             width: 100%; 
             padding: 16px; 
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); 
-            color: white; 
-            border: none; 
-            border-radius: var(--radius-md); 
-            font-size: 16px; 
-            cursor: pointer; 
-            font-weight: 800; 
-            margin-top: 15px; 
-            box-shadow: 0 8px 16px rgba(15, 118, 110, 0.25); 
-            transition: all 0.3s;
-            letter-spacing: 0.5px;
+            color: white; border: none; border-radius: var(--radius-md); 
+            font-size: 15.5px; cursor: pointer; font-weight: 800; margin-top: 10px; 
+            box-shadow: 0 8px 16px rgba(15, 118, 110, 0.25); transition: all 0.3s;
         }
-        button.btn-submit:hover { 
-            box-shadow: 0 10px 20px rgba(15, 118, 110, 0.35); 
-            transform: translateY(-2px); 
+        button.btn-submit:hover { box-shadow: 0 10px 20px rgba(15, 118, 110, 0.35); transform: translateY(-2px); }
+        button:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; transform: none; }
+
+        .submit-toast {
+            display: none; margin-top: 14px; padding: 12px 16px; border-radius: var(--radius-md);
+            font-size: 13px; font-weight: 700; text-align: center; animation: fadeInScale 0.3s ease;
         }
-        button:disabled { 
-            background: #94a3b8; 
-            cursor: not-allowed; 
-            box-shadow: none; 
-            transform: none;
-        }
+        .submit-toast.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .submit-toast.error { background: #fff1f2; color: #9f1239; border: 1px solid #fecdd3; }
+        .submit-toast.info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
         
         .action-box { 
-            background: var(--bg-card); 
-            padding: 25px; 
-            border-radius: var(--radius-lg); 
-            margin-bottom: 30px; 
-            border: 1px solid var(--border-color); 
-            margin-top: 40px;
+            background: var(--bg-card); padding: 24px; border-radius: var(--radius-lg); 
+            margin-bottom: 30px; border: 1px solid var(--border-color); margin-top: 38px;
             box-shadow: var(--shadow-md);
         }
         .btn-pdf { 
             background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); 
-            margin-top: 15px; 
-            width: 100%; 
-            padding: 14px; 
-            color: white; 
-            border: none; 
-            border-radius: var(--radius-md); 
-            font-weight: 800; 
-            font-size: 14px;
-            cursor: pointer; 
-            transition: 0.3s; 
-            box-shadow: 0 6px 12px rgba(217, 119, 6, 0.2);
+            margin-top: 14px; width: 100%; padding: 14px; color: white; border: none; 
+            border-radius: var(--radius-md); font-weight: 800; font-size: 14px;
+            cursor: pointer; transition: 0.3s; box-shadow: 0 6px 12px rgba(217, 119, 6, 0.2);
         }
         .btn-pdf:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(217, 119, 6, 0.3); }
 
+        /* --- LIST MINGGUAN PER BULAN (BISA DIKLIK JIKA TERLEWAT / KURANG) --- */
         .status-mingguan-box { 
-            background: var(--bg-card); 
-            border: 1px solid var(--border-color); 
-            padding: 25px; 
-            border-radius: var(--radius-lg); 
-            margin-bottom: 30px; 
-            box-shadow: var(--shadow-md); 
+            background: var(--bg-card); border: 1px solid var(--border-color); 
+            padding: 22px; border-radius: var(--radius-lg); margin-bottom: 28px; box-shadow: var(--shadow-md); 
         }
         .status-mingguan-box h4 { 
-            margin-top: 0; 
-            margin-bottom: 20px; 
-            color: var(--text-main); 
-            text-align: center; 
-            font-size: 16px; 
-            border-bottom: 1px solid var(--border-color); 
-            padding-bottom: 15px; 
-            font-weight: 800;
+            margin-top: 0; margin-bottom: 16px; color: var(--text-main); text-align: center; 
+            font-size: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 14px; font-weight: 800;
         }
-        
-        /* --- STYLING DATA MINGGUAN (Sama dengan Pilih Panel) --- */
-        .grid-status { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); 
-            gap: 12px; 
-        }
-        .status-panel-card {
-            background: #ffffff;
-            border: 2px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 16px 12px;
-            text-align: center;
+        .week-list-stack {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            gap: 10px;
+        }
+        .week-month-item {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-color);
+            background: #f8fafc;
+            transition: all 0.2s ease;
         }
-        .status-panel-card.sudah {
-            background: #f1f5f9;
-            border-color: #cbd5e1;
+        .week-month-item.clickable {
+            cursor: pointer;
+            background: #fffbeb;
+            border-color: #fde68a;
         }
-        .status-panel-title {
-            font-size: 13px;
+        .week-month-item.clickable.missed {
+            background: #fff1f2;
+            border-color: #fecdd3;
+        }
+        .week-month-item.clickable:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--accent);
+        }
+        .week-month-item.complete {
+            background: #f0fdf4;
+            border-color: #bbf7d0;
+        }
+        .week-item-left {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .week-item-title {
+            font-size: 13.5px;
             font-weight: 800;
             color: var(--text-main);
-            margin-bottom: 8px;
         }
-        .status-panel-badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-        }
-        .status-panel-card.belum .status-panel-badge {
-            background: var(--border-color);
+        .week-item-sub {
+            font-size: 11.5px;
             color: var(--text-muted);
+            font-weight: 600;
         }
-        .status-panel-card.sudah .status-panel-badge {
+        .week-item-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+        .week-item-badge.ok {
             background: var(--success);
             color: white;
         }
+        .week-item-badge.partial {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+        .week-item-badge.missed {
+            background: #ffe4e6;
+            color: #be123c;
+            border: 1px solid #fda4af;
+        }
 
         .week-header { 
-            background: var(--text-main); 
-            color: white; 
-            padding: 14px 20px; 
-            border-radius: var(--radius-md); 
-            margin-top: 30px; 
-            margin-bottom: 15px; 
-            font-weight: 700; 
-            font-size: 14px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            box-shadow: var(--shadow-sm);
+            background: var(--text-main); color: white; padding: 14px 18px; 
+            border-radius: var(--radius-md); margin-top: 28px; margin-bottom: 14px; 
+            font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; 
+            align-items: center; box-shadow: var(--shadow-sm);
         }
         
         .history-card { 
-            border: 1px solid var(--border-color); 
-            padding: 20px; 
-            border-radius: var(--radius-md); 
-            margin-bottom: 16px; 
-            background: var(--bg-card); 
-            font-size: 13px; 
-            box-shadow: var(--shadow-sm); 
-            transition: all 0.3s;
+            border: 1px solid var(--border-color); padding: 18px; border-radius: var(--radius-md); 
+            margin-bottom: 14px; background: var(--bg-card); font-size: 13px; 
+            box-shadow: var(--shadow-sm); transition: all 0.25s;
         }
+        .history-card.has-issue { border-left: 5px solid var(--danger); background: #fffafb; }
         .history-card:hover { box-shadow: var(--shadow-md); border-color: #cbd5e1; }
         .history-header { 
-            display: flex; 
-            justify-content: space-between; 
-            font-weight: 800; 
-            border-bottom: 1px solid var(--border-color); 
-            padding-bottom: 12px; 
-            margin-bottom: 15px; 
-            color: var(--primary-dark); 
-            font-size: 15px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 800; border-bottom: 1px solid var(--border-color); 
+            padding-bottom: 10px; margin-bottom: 14px; color: var(--primary-dark); font-size: 15px;
         }
-        .history-card-body { display: flex; gap: 20px; align-items: flex-start; }
+        .history-card-body { display: flex; gap: 18px; align-items: flex-start; }
         .history-info { flex: 1; }
         .history-thumb { 
-            width: 100px; height: 100px; 
-            border-radius: 12px; object-fit: cover; 
-            border: 2px solid var(--border-color); cursor: pointer; 
-            transition: 0.3s; box-shadow: var(--shadow-sm); flex-shrink: 0; 
+            width: 96px; height: 96px; border-radius: 12px; object-fit: cover; 
+            border: 2px solid var(--border-color); cursor: pointer; transition: 0.25s; 
+            box-shadow: var(--shadow-sm); flex-shrink: 0; 
         }
-        .history-thumb:hover { opacity: 0.9; transform: scale(1.05); box-shadow: var(--shadow-md); }
+        .history-thumb:hover { opacity: 0.9; transform: scale(1.04); }
 
-        .history-grid-detail { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
+        .history-grid-detail { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 10px; }
         @media(min-width: 480px) { .history-grid-detail { grid-template-columns: 1fr 1fr; } }
-        .history-item-box { background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid var(--border-color); font-size: 12.5px; }
-        .history-item-box span { display: block; color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px;}
+        .history-item-box { background: #f8fafc; padding: 11px; border-radius: 10px; border: 1px solid var(--border-color); font-size: 12.5px; }
+        .history-item-box span { display: block; color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.5px;}
         .history-item-box strong { color: var(--text-main); font-size: 13px; font-weight: 800; }
 
-        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; margin: 30px 0; font-weight: 500;}
+        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; margin: 28px 0; font-weight: 500;}
 
-        /* --- PENGATURAN AREA CETAK (PRINT / EXPORT PDF) 1 HALAMAN 1 MINGGU --- */
+        /* --- PENGATURAN AREA CETAK (PRINT / EXPORT PDF) 3 MINGGU = 1 KERTAS --- */
         #printArea { display: none; }
         @media print {
-            body { background: white; padding: 0; margin: 0;}
-            .container { display: none; } 
+            html, body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .container { display: none !important; } 
             #printArea { display: block !important; }
             
-            /* Class untuk memaksa ganti halaman kertas (Page Break) */
             .print-page {
                 page-break-after: always;
-                padding-bottom: 20px;
+                break-after: page;
             }
             .print-page:last-child {
-                page-break-after: auto; /* Halaman terakhir tidak perlu break */
+                page-break-after: auto;
+                break-after: auto;
             }
 
-            .print-header {
-                text-align: center;
-                margin-bottom: 20px;
+            .print-sheet-header { text-align: center; margin-bottom: 8px; border-bottom: 1.5px solid #000; padding-bottom: 4px; }
+            .print-sheet-header h2 { margin: 1px 0; font-size: 12.5px; font-weight: bold; }
+            .print-sheet-header h3 { margin: 1px 0; font-size: 10px; font-weight: normal; color: #333; }
+
+            .print-week-block {
+                margin-bottom: 10px;
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
-            .print-header h2 { margin: 4px 0; font-size: 16px; font-weight: bold;}
-            .print-header h3 { margin: 4px 0; font-size: 13px; font-weight: normal; color: #333;}
+            .print-week-block:last-child {
+                margin-bottom: 0;
+            }
+
+            .print-summary-bar {
+                display: flex; justify-content: space-between; font-size: 9px; font-weight: bold;
+                background: #f1f5f9; border: 1px solid #000; border-bottom: none; padding: 3px 6px;
+            }
+            .print-summary-bar.empty-week {
+                background: #ffe4e6; color: #9f1239; border-bottom: 1px solid #000;
+            }
+            .print-empty-box {
+                border: 1px solid #000; border-top: none; padding: 8px 10px;
+                text-align: center; font-size: 9.5px; color: #9f1239; background: #fffafb;
+            }
             
-            .print-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
-            .print-table th, .print-table td { border: 1px solid #000; padding: 6px; text-align: center; vertical-align: middle;}
-            .print-table th { background-color: #f2f2f2; font-weight: bold; }
-            .print-table img { max-height: 50px; object-fit: cover; border-radius: 4px;}
+            .print-table { width: 100%; border-collapse: collapse; font-size: 8.5px; }
+            .print-table th, .print-table td { border: 1px solid #000; padding: 2.5px 4px; text-align: center; vertical-align: middle; line-height: 1.15; }
+            .print-table th { background-color: #e2e8f0; font-weight: bold; }
+            .print-table tr.row-issue { background-color: #ffe4e6; }
+            .print-table img { max-height: 24px; max-width: 36px; object-fit: cover; border-radius: 2px; display: block; margin: 0 auto; }
             
-            @page { size: A4 landscape; margin: 12mm; }
+            @page { size: A4 landscape; margin: 7mm 8mm; }
         }
     </style>
 </head>
@@ -521,92 +503,24 @@
     </div>
 
     <form id="formPanel">
-        <div class="row-group">
-            <div class="form-group">
-                <label>Tanggal Pemeriksaan</label>
-                <input type="date" id="tanggal" required onchange="updateLantaiOptions()">
-            </div>
-            <div class="form-group">
-                <label>Jam Pemeriksaan</label>
-                <input type="time" id="jam" required>
-            </div>
+        <div class="batch-toolbar" id="batchToolbar" style="display: none;">
+            <span id="batchCountInfo" style="font-size: 12.5px; font-weight: 800; color: var(--primary-dark);">0 Panel terinput siap simpan</span>
+            <button type="button" class="btn-copy-first" onclick="terapkanKeSemuaBatch()">📋 Salin Baris #1 ke Semua</button>
         </div>
 
-        <div class="form-group">
-            <label>Pilih Panel SDP</label>
-            <div id="sdpGridContainer" class="sdp-grid-container"></div>
-            <input type="hidden" id="lantai" required>
-            
-            <label class="toggle-unlock">
-                <input type="checkbox" id="chkUnlock" onchange="updateLantaiOptions()"> 
-                🔓 Mode Revisi (Tampilkan semua panel)
-            </label>
+        <div class="helper-note">
+            💡 <b>Simpan Parsial:</b> Isi <b>Tanggal & Jam</b>, <b>Suhu (°C)</b>, dan <b>Bukti Foto</b> pada panel yang sudah dicek saja. Panel yang masih kosong bisa dilanjutkan kapan saja.
         </div>
 
-        <div class="row-group">
-            <div class="form-group">
-                <label>Suhu Panel (°C)</label>
-                <input type="number" step="0.1" id="suhuRuangan" placeholder="Contoh: 28.5" required>
-            </div>
-            <div class="form-group">
-                <label>Kebersihan Panel</label>
-                <select id="kebersihan" required>
-                    <option value="Bersih">✨ Bersih</option>
-                    <option value="Kotor / Berdebu">💨 Kotor / Berdebu</option>
-                </select>
-            </div>
-        </div>
+        <label class="toggle-unlock">
+            <input type="checkbox" id="chkBatchUnlock" onchange="renderBatchPanels()"> 
+            🔓 Mode Revisi (Tampilkan juga panel yang sudah dicek minggu ini)
+        </label>
 
-        <div class="row-group">
-            <div class="form-group">
-                <label>Lampu Indikator Power</label>
-                <select id="lampuIndikator" required>
-                    <option value="Menyala Semua (Normal)">🟢 Menyala Semua (Normal)</option>
-                    <option value="Ada yang Padam / Rusak">🔴 Ada yang Padam / Rusak</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Kondisi MCB & Kabel</label>
-                <select id="kondisiMcb" required>
-                    <option value="Normal & Aman">✅ Normal & Aman</option>
-                    <option value="Ada yang Kendor / Ngefong">⚠️ Ada Kendor / Ngefong</option>
-                    <option value="Panas / Berbau Hangus">🔥 Panas / Berbau Hangus</option>
-                    <option value="Trip / Anjlok">⚡ Trip / Anjlok</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Keterangan / Kendala (Opsional)</label>
-            <textarea id="keterangan" rows="2" placeholder="Tuliskan catatan jika ada temuan..."></textarea>
-        </div>
+        <div id="batchPanelsContainer"></div>
         
-        <!-- BAGIAN BUKTI FOTO (SIMPEL) -->
-        <div class="form-group">
-            <label style="text-transform: uppercase; font-size: 12px; letter-spacing: 1px; color: var(--text-muted);">Bukti Foto Panel</label>
-            
-            <div class="simple-photo-buttons" id="fotoTombolArea">
-                <label class="btn-photo">
-                    📸 AMBIL FOTO LANGSUNG
-                    <input type="file" id="fotoKamera" accept="image/*" capture="environment" onchange="previewImage(this)" style="display: none;">
-                </label>
-                <label class="btn-photo">
-                    🖼️ PILIH DI GALERI
-                    <input type="file" id="fotoGaleri" accept="image/*" onchange="previewImage(this)" style="display: none;">
-                </label>
-            </div>
-            
-            <div id="photoStatusText" class="photo-status-text">
-                Belum ada foto yang dipilih.
-            </div>
-
-            <div class="preview-container" id="previewContainer">
-                <button type="button" class="btn-remove-foto" onclick="resetFoto()" title="Hapus Foto">×</button>
-                <img id="imgPreview" src="" alt="Pratinjau Foto">
-            </div>
-        </div>
-        
-        <button type="submit" class="btn-submit" id="btnSubmit">🚀 Simpan Data Panel</button>
+        <button type="submit" class="btn-submit" id="btnSubmit">🚀 Simpan Panel yang Terinput</button>
+        <div id="submitToast" class="submit-toast"></div>
     </form>
 
     <div class="action-box">
@@ -615,7 +529,7 @@
         <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF Bulanan</button>
     </div>
     
-    <h3 style="color: var(--primary-dark); text-align: center; margin-top: 40px; margin-bottom: 25px; font-weight: 800; font-size:22px;">Riwayat Pengecekan Panel</h3>
+    <h3 style="color: var(--primary-dark); text-align: center; margin-top: 38px; margin-bottom: 22px; font-weight: 800; font-size:22px;">Riwayat Pengecekan Panel</h3>
     <div id="historyContainer">
         <p class="loading-text">Sedang memuat data riwayat...</p>
     </div>
@@ -629,115 +543,278 @@
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbyg4vT5GN_LBB_TYpHLlgdIRhUxrBNPUX3fBDqARsohIfLXAOIG12LEIVozvpBxN27_/exec";
 
     let globalData = [];
-    let activeGedung = "Gedung Lama"; 
+    let activeGedung = "Gedung Lama";
     let daftarSudahDicek = [];
-    let base64Compressed = ""; 
-    let selectedSdpName = "";
+    let batchPhotos = {}; // { "SDP Lantai 2": "data:image/jpeg;base64,..." }
+    let batchDates = {};  // { "SDP Lantai 2": "2026-12-03" }
+    let batchTimes = {};  // { "SDP Lantai 2": "11:31" }
+    let currentBatchPanels = [];
 
     const listLantaiGdLama = ["SDP Lantai 2", "SDP Lantai 3", "SDP Lantai 4", "SDP Lantai 5", "SDP Lantai 6", "SDP Lantai 7"];
     const listLantaiGdBaru = ["SDP Basement", "SDP Lantai 1", "SDP Lantai 2", "SDP Lantai 3", "SDP Lantai 4"];
 
-    // Set waktu ke Timezone lokal browser
-    function setWaktuFormulir() {
-        const now = new Date();
-        const yyyy = now.getFullYear();
-        const mm = String(now.getMonth() + 1).padStart(2, '0');
-        const dd = String(now.getDate()).padStart(2, '0');
-        
-        document.getElementById('tanggal').value = `${yyyy}-${mm}-${dd}`;
-        document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-        document.getElementById('filterBulan').value = `${yyyy}-${mm}`;
+    function normalizeTanggal(tglRaw) {
+        if (!tglRaw) return "";
+        let str = String(tglRaw).trim();
+        if (str.includes('T')) {
+            const d = new Date(str);
+            if (!isNaN(d.getTime())) {
+                return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            }
+            str = str.split('T')[0];
+        }
+        if (str.includes('/')) {
+            const p = str.split('/');
+            if (p.length === 3 && p[2].length === 4) {
+                return `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}`;
+            }
+        }
+        return str;
     }
 
-    setWaktuFormulir();
+    function toIsoDateStr(dt) {
+        return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    }
 
-    // Fungsi memproses gambar
-    function previewImage(input) {
-        if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    canvas.width = 400; 
-                    canvas.height = (img.height / img.width) * 400;
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    base64Compressed = canvas.toDataURL('image/jpeg', 0.6); 
+    function toYearMonthStr(dt) {
+        return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+    }
 
-                    document.getElementById('imgPreview').src = base64Compressed;
-                    
-                    document.getElementById('fotoTombolArea').style.display = 'none';
-                    document.getElementById('photoStatusText').style.display = 'none';
-                    document.getElementById('previewContainer').style.display = 'block';
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(input.files[0]);
+    function getDefaultDateAndTime() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        return {
+            date: toIsoDateStr(now),
+            time: `${hh}:${min}`,
+            yearMonth: toYearMonthStr(now)
+        };
+    }
+
+    function setFilterBulanDefault() {
+        const def = getDefaultDateAndTime();
+        document.getElementById('filterBulan').value = def.yearMonth;
+    }
+
+    function showToast(msg, type = 'success', duration = 5000) {
+        const toast = document.getElementById('submitToast');
+        toast.textContent = msg;
+        toast.className = `submit-toast ${type}`;
+        toast.style.display = 'block';
+        if (duration > 0) {
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, duration);
         }
     }
 
-    // Fungsi reset hapus foto
-    function resetFoto() {
-        document.getElementById('fotoKamera').value = '';
-        document.getElementById('fotoGaleri').value = '';
-        base64Compressed = '';
-        
-        document.getElementById('previewContainer').style.display = 'none';
-        document.getElementById('fotoTombolArea').style.display = 'flex';
-        document.getElementById('photoStatusText').style.display = 'block';
+    function compressImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const MAX_SIDE = 800;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height) {
+                    if (width > MAX_SIDE) {
+                        height = Math.round((height * MAX_SIDE) / width);
+                        width = MAX_SIDE;
+                    }
+                } else {
+                    if (height > MAX_SIDE) {
+                        width = Math.round((width * MAX_SIDE) / height);
+                        height = MAX_SIDE;
+                    }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                ctx.drawImage(img, 0, 0, width, height);
+                callback(canvas.toDataURL('image/jpeg', 0.7));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
     }
 
-    // FUNGSI PERHITUNGAN MINGGU (MINGGU - SABTU)
+    function syncBatchDateTime(panelName) {
+        const safeId = encodeURIComponent(panelName);
+        const tglEl = document.getElementById(`batchTgl_${safeId}`);
+        const jamEl = document.getElementById(`batchJam_${safeId}`);
+        if (tglEl) batchDates[panelName] = tglEl.value;
+        if (jamEl) batchTimes[panelName] = jamEl.value;
+        perbaruiDaftarSudahDicek();
+    }
+
+    function updateBatchReadyCounter() {
+        const toolbar = document.getElementById('batchToolbar');
+        const countInfo = document.getElementById('batchCountInfo');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const suhus = Array.from(document.querySelectorAll('.batch-suhu'));
+
+        if (currentBatchPanels.length === 0) {
+            if (toolbar) toolbar.style.display = 'none';
+            btnSubmit.disabled = true;
+            btnSubmit.innerText = "✔️ Semua Panel Telah Selesai";
+            btnSubmit.style.background = "#94a3b8";
+            return;
+        }
+
+        if (toolbar) toolbar.style.display = 'flex';
+
+        let siapCount = 0;
+        currentBatchPanels.forEach((panelName, idx) => {
+            const safeId = encodeURIComponent(panelName);
+            const suhuVal = suhus[idx] ? String(suhus[idx].value).trim() : '';
+            const hasPhoto = Boolean(batchPhotos[panelName]);
+            const isReady = Boolean(suhuVal !== '' && hasPhoto);
+            if (isReady) siapCount++;
+
+            const card = document.getElementById(`batchCard_${safeId}`);
+            const badge = document.getElementById(`readyBadge_${safeId}`);
+            if (card) card.classList.toggle('ready-to-save', isReady);
+            if (badge) {
+                badge.textContent = isReady ? '✓ Siap Simpan' : 'Belum Lengkap';
+                badge.className = `ready-badge ${isReady ? 'siap' : ''}`;
+            }
+        });
+
+        countInfo.textContent = `${siapCount} dari ${currentBatchPanels.length} panel terinput (Suhu + Foto)`;
+        btnSubmit.disabled = false;
+        btnSubmit.style.background = "linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)";
+        btnSubmit.innerText = siapCount > 0
+            ? `🚀 Simpan ${siapCount} Panel yang Terinput`
+            : "🚀 Simpan Panel yang Terinput";
+    }
+
+    function handleBatchPhoto(panelName, input) {
+        if (input.files && input.files[0]) {
+            compressImageFile(input.files[0], function(compressed) {
+                batchPhotos[panelName] = compressed;
+                const safeId = encodeURIComponent(panelName);
+                const previewBox = document.getElementById(`batchPreview_${safeId}`);
+                const imgEl = document.getElementById(`batchImg_${safeId}`);
+                const btnsEl = document.getElementById(`batchBtns_${safeId}`);
+                const statusEl = document.getElementById(`batchStatus_${safeId}`);
+                if (imgEl && previewBox && btnsEl && statusEl) {
+                    imgEl.src = compressed;
+                    previewBox.style.display = 'block';
+                    btnsEl.style.display = 'none';
+                    statusEl.style.display = 'none';
+                }
+                updateBatchReadyCounter();
+            });
+        }
+    }
+
+    function resetBatchPhoto(panelName) {
+        delete batchPhotos[panelName];
+        const safeId = encodeURIComponent(panelName);
+        const camInput = document.getElementById(`batchCam_${safeId}`);
+        const galInput = document.getElementById(`batchGal_${safeId}`);
+        const previewBox = document.getElementById(`batchPreview_${safeId}`);
+        const btnsEl = document.getElementById(`batchBtns_${safeId}`);
+        const statusEl = document.getElementById(`batchStatus_${safeId}`);
+        if (camInput) camInput.value = '';
+        if (galInput) galInput.value = '';
+        if (previewBox) previewBox.style.display = 'none';
+        if (btnsEl) btnsEl.style.display = 'flex';
+        if (statusEl) statusEl.style.display = 'block';
+        updateBatchReadyCounter();
+    }
+
+    function getWeekRangeFromDate(dateObj) {
+        const start = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        const day = start.getDay(); // 0 = Minggu
+        start.setDate(start.getDate() - day);
+        const end = new Date(start);
+        end.setDate(end.getDate() + 6);
+        const fmt = (dt) => `${dt.getDate().toString().padStart(2,'0')}/${(dt.getMonth()+1).toString().padStart(2,'0')}/${dt.getFullYear()}`;
+        return {
+            start,
+            end,
+            startIso: toIsoDateStr(start),
+            ownerMonth: toYearMonthStr(start),
+            label: `${fmt(start)} s/d ${fmt(end)}`
+        };
+    }
+
     function getWeekPeriode(tglDb) {
-        if (!tglDb) return "-";
-        let y, m, d;
-        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
-        
-        if (tglDb.includes('-')) {
-            let p = tglDb.split('-');
-            y = parseInt(p[0]); m = parseInt(p[1])-1; d = parseInt(p[2]);
-        } else { return tglDb; }
-        
-        let dateObj = new Date(y, m, d);
-        let day = dateObj.getDay(); 
-        let diff = dateObj.getDate() - day;
-        
-        let start = new Date(dateObj);
-        start.setDate(diff);
-        let end = new Date(start);
-        end.setDate(end.getDate() + 6); 
-        
-        let fmt = (dt) => `${dt.getDate().toString().padStart(2,'0')}/${(dt.getMonth()+1).toString().padStart(2,'0')}/${dt.getFullYear()}`;
-        return `${fmt(start)} s/d ${fmt(end)}`;
+        const norm = normalizeTanggal(tglDb);
+        if (!norm || !norm.includes('-')) return norm || "-";
+        const p = norm.split('-');
+        const dateObj = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+        return getWeekRangeFromDate(dateObj).label;
+    }
+
+    function getAllWeeksInMonth(yearMonthStr) {
+        const [yStr, mStr] = yearMonthStr.split('-');
+        const year = parseInt(yStr, 10);
+        const monthIndex = parseInt(mStr, 10) - 1;
+        const lastDay = new Date(year, monthIndex + 1, 0);
+
+        const firstSunday = new Date(year, monthIndex, 1);
+        const firstDow = firstSunday.getDay(); // 0 = Minggu
+        if (firstDow !== 0) {
+            firstSunday.setDate(firstSunday.getDate() + (7 - firstDow));
+        }
+
+        const weeks = [];
+        let cursor = firstSunday;
+
+        while (cursor <= lastDay) {
+            const range = getWeekRangeFromDate(cursor);
+            weeks.push({
+                label: range.label,
+                startIso: range.startIso
+            });
+            cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 7);
+        }
+        return weeks;
     }
 
     function formatTglSimpel(tglDb) {
-        if (!tglDb) return "-";
-        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
-        if (tglDb.includes('-')) {
-            const parts = tglDb.split('-');
+        const norm = normalizeTanggal(tglDb);
+        if (!norm) return "-";
+        if (norm.includes('-')) {
+            const parts = norm.split('-');
             if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
-        return tglDb;
+        return norm;
     }
 
     function formatJamSimpel(jamDb) {
         if (!jamDb) return "-";
-        if (jamDb.includes('T') || jamDb.includes('1899')) {
-            const dateObj = new Date(jamDb);
+        const str = String(jamDb);
+        if (str.includes('T') || str.includes('1899')) {
+            const dateObj = new Date(str);
             return `${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
         }
-        if (jamDb.split(':').length === 3) {
-            const parts = jamDb.split(':');
+        if (str.split(':').length === 3) {
+            const parts = str.split(':');
             return `${parts[0]}:${parts[1]}`;
         }
-        return jamDb;
+        return str;
+    }
+
+    function cekApakahAdaTemuan(item) {
+        const isKotor = (item.kebersihan || "").includes("Kotor");
+        const isLampuRusak = (item.lampuIndikator || "").includes("Padam");
+        const isMcbBahaya = (item.kondisiMcb || "Normal & Aman") !== "Normal & Aman";
+        const adaKeterangan = Boolean(item.keterangan && item.keterangan.trim() !== "" && item.keterangan.trim() !== "-");
+        return { isKotor, isLampuRusak, isMcbBahaya, adaKeterangan, hasAny: isKotor || isLampuRusak || isMcbBahaya || adaKeterangan };
     }
 
     function perbaruiDaftarSudahDicek() {
-        const inputTgl = document.getElementById('tanggal').value;
-        const periodeDipilih = getWeekPeriode(inputTgl);
+        const firstTglEl = document.querySelector('.batch-tgl');
+        const def = getDefaultDateAndTime();
+        const acuanTgl = (firstTglEl && firstTglEl.value) ? firstTglEl.value : def.date;
+        const periodeDipilih = getWeekPeriode(acuanTgl);
         
         let dataMingguIni = globalData.filter(item => 
             item.gedung === activeGedung && 
@@ -747,96 +824,165 @@
         daftarSudahDicek = dataMingguIni.map(d => d.lantai);
     }
 
-    function updateLantaiOptions() {
-        perbaruiDaftarSudahDicek();
-        const gridContainer = document.getElementById('sdpGridContainer');
-        const unlockChk = document.getElementById('chkUnlock').checked;
-        gridContainer.innerHTML = '';
-        
-        let daftarLantai = (activeGedung === "Gedung Lama") ? listLantaiGdLama : listLantaiGdBaru;
-        let firstAvailable = "";
-        let adaSisa = false;
-
-        daftarLantai.forEach(lt => {
-            let isDone = daftarSudahDicek.includes(lt);
-
-            if (!unlockChk && isDone) { return; }
-            
-            adaSisa = true;
-            if (!firstAvailable) firstAvailable = lt;
-
-            let card = document.createElement('div');
-            let cardClass = "sdp-card-option";
-            
-            if (isDone) cardClass += " checked-done";
-            card.className = cardClass;
-            
-            let badgeText = '⏳ Belum Dicek';
-            if (isDone) {
-                badgeText = (selectedSdpName === lt) ? '✏️ Revisi' : '✅ Selesai';
-            }
-
-            card.innerHTML = `
-                <div class="sdp-card-title">${lt}</div>
-                <div class="sdp-card-badge">${badgeText}</div>
-            `;
-            
-            card.onclick = function() { selectSdpCard(lt); };
-            gridContainer.appendChild(card);
+    function isiMingguTerlewat(startIso, labelPeriode) {
+        const listTargetLantai = (activeGedung === "Gedung Lama") ? listLantaiGdLama : listLantaiGdBaru;
+        listTargetLantai.forEach(lt => {
+            batchDates[lt] = startIso;
         });
 
-        if (!adaSisa && !unlockChk) {
-            gridContainer.innerHTML = `
-                <div class="all-done-container">
-                    <div class="all-done-icon">🏆</div>
-                    <div class="all-done-title">Pengecekan Selesai!</div>
-                    <div class="all-done-text">
-                        Luar biasa! Seluruh Panel SDP di <b>${activeGedung}</b> telah selesai dicek pada periode minggu ini.
-                    </div>
-                    <div class="all-done-hint">Centang kotak "Mode Revisi" di bawah ini jika ada data yang ingin diubah.</div>
-                </div>
-            `;
-            document.getElementById('lantai').value = "";
-            
-            const btnSubmit = document.getElementById('btnSubmit');
-            btnSubmit.disabled = true;
-            btnSubmit.innerText = "✔️ Semua Panel Telah Selesai";
-            btnSubmit.style.background = "#94a3b8";
-        } else {
-            const btnSubmit = document.getElementById('btnSubmit');
-            btnSubmit.disabled = false;
-            btnSubmit.innerText = "🚀 Simpan Data Panel";
-            btnSubmit.style.background = "linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%)";
+        const adaDataDiMingguIni = globalData.some(item =>
+            item.gedung === activeGedung &&
+            getWeekPeriode(item.tanggal) === labelPeriode
+        );
+        document.getElementById('chkBatchUnlock').checked = adaDataDiMingguIni;
 
-            if (!selectedSdpName || (!unlockChk && daftarSudahDicek.includes(selectedSdpName))) {
-                selectSdpCard(firstAvailable);
-            } else {
-                selectSdpCard(selectedSdpName);
-            }
-        }
+        renderBatchPanels();
+        showToast(`📅 Form diarahkan ke Minggu (${labelPeriode}), tanggal awal diset ke ${formatTglSimpel(startIso)}. Silakan isi panel yang diperlukan lalu simpan.`, 'info', 4500);
+        document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function selectSdpCard(name) {
-        selectedSdpName = name;
-        document.getElementById('lantai').value = name;
+    function renderBatchPanels() {
+        perbaruiDaftarSudahDicek();
+        const unlockChk = document.getElementById('chkBatchUnlock').checked;
+        const container = document.getElementById('batchPanelsContainer');
+        const def = getDefaultDateAndTime();
 
-        const cards = document.querySelectorAll('.sdp-card-option');
-        cards.forEach(c => {
-            let titleElement = c.querySelector('.sdp-card-title');
-            let badgeElement = c.querySelector('.sdp-card-badge');
-            
-            if (titleElement && titleElement.innerText.trim() === name) {
-                c.classList.add('selected');
-                if(c.classList.contains('checked-done')) {
-                    badgeElement.innerHTML = '✏️ Revisi';
-                }
-            } else {
-                c.classList.remove('selected');
-                if(c.classList.contains('checked-done')) {
-                    badgeElement.innerHTML = '✅ Selesai';
-                }
+        const daftarLantai = (activeGedung === "Gedung Lama") ? listLantaiGdLama : listLantaiGdBaru;
+        currentBatchPanels = daftarLantai.filter(lt => unlockChk || !daftarSudahDicek.includes(lt));
+
+        container.innerHTML = '';
+
+        if (currentBatchPanels.length === 0) {
+            container.innerHTML = `
+                <div class="all-done-container">
+                    <div class="all-done-icon">🏆</div>
+                    <div class="all-done-title">Semua Panel Sudah Dicek!</div>
+                    <div class="all-done-text">
+                        Seluruh ${daftarLantai.length} panel di <b>${activeGedung}</b> sudah tercatat pada minggu ini. Aktifkan <b>Mode Revisi</b> di atas jika ingin menginput ulang.
+                    </div>
+                </div>
+            `;
+            updateBatchReadyCounter();
+            return;
+        }
+
+        currentBatchPanels.forEach((lt, idx) => {
+            const safeId = encodeURIComponent(lt);
+            const isDone = daftarSudahDicek.includes(lt);
+            const existingPhoto = batchPhotos[lt] || "";
+            const tglVal = batchDates[lt] || def.date;
+            const jamVal = batchTimes[lt] || def.time;
+            batchDates[lt] = tglVal;
+            batchTimes[lt] = jamVal;
+
+            const card = document.createElement('div');
+            card.className = 'batch-panel-card';
+            card.id = `batchCard_${safeId}`;
+            card.innerHTML = `
+                <div class="batch-panel-header">
+                    <span class="batch-panel-title">#${idx + 1} · ⚡ ${lt} ${isDone ? '<small style="color:#059669; font-weight:700;">(Revisi)</small>' : ''}</span>
+                    <span class="ready-badge" id="readyBadge_${safeId}">Belum Lengkap</span>
+                </div>
+
+                <div class="batch-mini-grid">
+                    <div>
+                        <label>Tanggal Pemeriksaan</label>
+                        <input type="date" id="batchTgl_${safeId}" class="batch-tgl" data-panel="${lt}" value="${tglVal}" onchange="syncBatchDateTime('${lt.replace(/'/g, "\\'")}')">
+                    </div>
+                    <div>
+                        <label>Jam Pemeriksaan</label>
+                        <input type="time" id="batchJam_${safeId}" class="batch-jam" data-panel="${lt}" value="${jamVal}" onchange="syncBatchDateTime('${lt.replace(/'/g, "\\'")}')">
+                    </div>
+                    <div>
+                        <label>Suhu Panel (°C)</label>
+                        <input type="number" step="0.1" class="batch-suhu" data-panel="${lt}" placeholder="Contoh: 28.5" oninput="updateBatchReadyCounter()">
+                    </div>
+                    <div>
+                        <label>Kebersihan</label>
+                        <select class="batch-kebersihan" data-panel="${lt}">
+                            <option value="Bersih">✨ Bersih</option>
+                            <option value="Kotor / Berdebu">💨 Kotor / Berdebu</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Lampu Indikator</label>
+                        <select class="batch-lampu" data-panel="${lt}">
+                            <option value="Menyala Semua (Normal)">🟢 Menyala Semua (Normal)</option>
+                            <option value="Ada yang Padam / Rusak">🔴 Ada yang Padam / Rusak</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>MCB & Kabel</label>
+                        <select class="batch-mcb" data-panel="${lt}">
+                            <option value="Normal & Aman">✅ Normal & Aman</option>
+                            <option value="Ada yang Kendor / Ngefong">⚠️ Ada Kendor / Ngefong</option>
+                            <option value="Panas / Berbau Hangus">🔥 Panas / Berbau Hangus</option>
+                            <option value="Trip / Anjlok">⚡ Trip / Anjlok</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:12px;">
+                    <label style="font-size:12px; margin-bottom:5px;">Keterangan / Kendala (Opsional)</label>
+                    <input type="text" class="batch-ket" data-panel="${lt}" placeholder="Catatan temuan panel ini...">
+                </div>
+
+                <div>
+                    <label style="font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:var(--text-muted); margin-bottom:6px;">Bukti Foto ${lt}</label>
+                    <div class="simple-photo-buttons" id="batchBtns_${safeId}" style="display:${existingPhoto ? 'none' : 'flex'};">
+                        <label class="btn-photo">
+                            📸 FOTO
+                            <input type="file" id="batchCam_${safeId}" accept="image/*" capture="environment" onchange="handleBatchPhoto('${lt.replace(/'/g, "\\'")}', this)" style="display:none;">
+                        </label>
+                        <label class="btn-photo">
+                            🖼️ GALERI
+                            <input type="file" id="batchGal_${safeId}" accept="image/*" onchange="handleBatchPhoto('${lt.replace(/'/g, "\\'")}', this)" style="display:none;">
+                        </label>
+                    </div>
+                    <div id="batchStatus_${safeId}" class="photo-status-text" style="display:${existingPhoto ? 'none' : 'block'};">Belum ada foto panel.</div>
+                    <div class="preview-container" id="batchPreview_${safeId}" style="display:${existingPhoto ? 'block' : 'none'};">
+                        <button type="button" class="btn-remove-foto" onclick="resetBatchPhoto('${lt.replace(/'/g, "\\'")}')" title="Hapus Foto">×</button>
+                        <img id="batchImg_${safeId}" src="${existingPhoto}" alt="Pratinjau ${lt}">
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        updateBatchReadyCounter();
+    }
+
+    function terapkanKeSemuaBatch() {
+        const firstTgl = document.querySelector('.batch-tgl');
+        const firstJam = document.querySelector('.batch-jam');
+        const firstSuhu = document.querySelector('.batch-suhu');
+        const firstKeb = document.querySelector('.batch-kebersihan');
+        const firstLampu = document.querySelector('.batch-lampu');
+        const firstMcb = document.querySelector('.batch-mcb');
+        const firstKet = document.querySelector('.batch-ket');
+
+        if (!firstSuhu) return;
+
+        document.querySelectorAll('.batch-tgl').forEach((el, i) => {
+            if (i > 0 && firstTgl && firstTgl.value) {
+                el.value = firstTgl.value;
+                batchDates[el.dataset.panel] = firstTgl.value;
             }
         });
+        document.querySelectorAll('.batch-jam').forEach((el, i) => {
+            if (i > 0 && firstJam && firstJam.value) {
+                el.value = firstJam.value;
+                batchTimes[el.dataset.panel] = firstJam.value;
+            }
+        });
+        document.querySelectorAll('.batch-suhu').forEach((el, i) => { if (i > 0 && firstSuhu.value) el.value = firstSuhu.value; });
+        document.querySelectorAll('.batch-kebersihan').forEach((el, i) => { if (i > 0) el.value = firstKeb.value; });
+        document.querySelectorAll('.batch-lampu').forEach((el, i) => { if (i > 0) el.value = firstLampu.value; });
+        document.querySelectorAll('.batch-mcb').forEach((el, i) => { if (i > 0) el.value = firstMcb.value; });
+        document.querySelectorAll('.batch-ket').forEach((el, i) => { if (i > 0 && firstKet.value) el.value = firstKet.value; });
+
+        updateBatchReadyCounter();
+        showToast('📋 Tanggal, jam, dan kondisi baris #1 disalin ke panel lainnya. Jangan lupa pasang foto panel yang ingin disimpan.', 'info', 3500);
     }
 
     function pilihGedung(gedung) {
@@ -844,10 +990,9 @@
         document.getElementById('btnGdLama').className = gedung === "Gedung Lama" ? "tab-btn active" : "tab-btn";
         document.getElementById('btnGdBaru').className = gedung === "Gedung Baru" ? "tab-btn active" : "tab-btn";
         document.getElementById('labelFilterBulan').innerText = `Pilih Bulan & Laporan PDF - ${gedung}`;
-        document.getElementById('chkUnlock').checked = false;
-        selectedSdpName = "";
+        document.getElementById('chkBatchUnlock').checked = false;
         
-        updateLantaiOptions();
+        renderBatchPanels();
         renderHistory();
     }
 
@@ -862,16 +1007,16 @@
             .then(response => response.json())
             .then(data => {
                 globalData = data.map(item => {
-                    if(item.tanggal && item.tanggal.includes('T')) {
-                        const d = new Date(item.tanggal);
-                        item.tanggal = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-                    }
+                    item.tanggal = normalizeTanggal(item.tanggal);
                     return item;
                 });
                 
-                updateLantaiOptions();
+                renderBatchPanels();
                 renderHistory();
                 document.getElementById('statusInfo').innerHTML = "<span style='font-size:14px;'>🟢</span> Terhubung Server";
+                document.getElementById('statusInfo').style.background = "var(--primary-light)";
+                document.getElementById('statusInfo').style.color = "var(--primary-dark)";
+                document.getElementById('statusInfo').style.borderColor = "#ccfbf1";
             })
             .catch(error => {
                 document.getElementById('statusInfo').innerHTML = "❌ Gagal memuat data.";
@@ -882,68 +1027,79 @@
             });
     }
 
+    function getDataForMonthBySundayOwner(gedung, filterBulanVal) {
+        return globalData.filter(item => {
+            if (!item.tanggal || item.gedung !== gedung) return false;
+            const p = item.tanggal.split('-');
+            if (p.length !== 3) return false;
+            const dt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+            return getWeekRangeFromDate(dt).ownerMonth === filterBulanVal;
+        });
+    }
+
     function renderHistory() {
         const container = document.getElementById('historyContainer');
         container.innerHTML = '';
         
-        const filterBulanVal = document.getElementById('filterBulan').value;
-        let filteredByGedung = globalData.filter(item => item.gedung === activeGedung);
-        
-        let filteredByBulan = filteredByGedung.filter(item => {
-            if (!item.tanggal) return false;
-            let tglStr = item.tanggal.includes('T') ? item.tanggal.split('T')[0] : item.tanggal;
-            return filterBulanVal ? tglStr.startsWith(filterBulanVal) : true;
-        });
+        const def = getDefaultDateAndTime();
+        const filterBulanVal = document.getElementById('filterBulan').value || def.yearMonth;
+        const [tahun, bulan] = filterBulanVal.split('-');
+        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
 
+        let filteredByBulan = getDataForMonthBySundayOwner(activeGedung, filterBulanVal);
         filteredByBulan.forEach(item => { item.periode = getWeekPeriode(item.tanggal); });
 
-        let targetPeriodeMinggu = "-";
-        let isBulanLalu = false;
-        const currentYearMonth = new Date().getFullYear() + '-' + (new Date().getMonth() + 1).toString().padStart(2, '0');
-
-        if (filterBulanVal === currentYearMonth || !filterBulanVal) {
-            const todayNow = new Date();
-            const todayStr = todayNow.getFullYear() + '-' + String(todayNow.getMonth() + 1).padStart(2, '0') + '-' + String(todayNow.getDate()).padStart(2, '0');
-            targetPeriodeMinggu = getWeekPeriode(todayStr);
-        } else {
-            isBulanLalu = true;
-            if (filteredByBulan.length > 0) {
-                let tempData = [...filteredByBulan].sort((a, b) => b.tanggal.localeCompare(a.tanggal));
-                targetPeriodeMinggu = tempData[0].periode; 
-            }
-        }
-
-        const dataChecklistMinggu = filteredByGedung.filter(item => getWeekPeriode(item.tanggal) === targetPeriodeMinggu);
         const listTargetLantai = (activeGedung === "Gedung Lama") ? listLantaiGdLama : listLantaiGdBaru;
-        
-        let judulStatus = isBulanLalu ? "Status Pengecekan Minggu Terakhir" : "Status Pengecekan Minggu Ini";
-        if(isBulanLalu && filteredByBulan.length === 0) {
-            judulStatus = "Status Pengecekan (Data Kosong)";
-        }
+        const weeksInMonth = getAllWeeksInMonth(filterBulanVal);
 
         let htmlStatus = `
             <div class="status-mingguan-box">
-                <h4>📊 ${judulStatus}<br><small style="font-weight:600; color:var(--text-muted); font-size:12px;">(Periode: ${targetPeriodeMinggu})</small></h4>
-                <div class="grid-status">
+                <h4>📅 Rekap Minggu Bulan ${namaBulan} (${weeksInMonth.length} Minggu)<br><small style="font-weight:600; color:var(--text-muted); font-size:11.5px;">Ketuk minggu yang terlewat atau belum lengkap untuk mengisi datanya</small></h4>
+                <div class="week-list-stack">
         `;
-        
-        listTargetLantai.forEach(lt => {
-            let isChecked = dataChecklistMinggu.some(d => d.lantai === lt);
-            let badgeClass = isChecked ? "sudah" : "belum";
-            let statusText = isChecked ? "✅ Selesai" : "⏳ Belum Dicek";
+
+        weeksInMonth.forEach((wk, idx) => {
+            const itemsMingguIni = filteredByBulan.filter(d => d.periode === wk.label);
+            const checkedCount = new Set(itemsMingguIni.map(x => x.lantai)).size;
+            const totalPanel = listTargetLantai.length;
+            const isLengkap = checkedCount >= totalPanel;
+            const isTerlewat = checkedCount === 0;
+
+            let itemClass = "week-month-item";
+            let badgeClass = "partial";
+            let badgeText = `⚡ Kurang ${totalPanel - checkedCount} Panel (${checkedCount}/${totalPanel})`;
+            let subText = `${checkedCount} dari ${totalPanel} panel tercatat · Ketuk untuk melengkapi`;
+
+            if (isLengkap) {
+                itemClass += " complete";
+                badgeClass = "ok";
+                badgeText = `✅ Lengkap (${checkedCount}/${totalPanel})`;
+                subText = `Seluruh panel sudah dicek · Ketuk jika ingin revisi`;
+            } else if (isTerlewat) {
+                itemClass += " clickable missed";
+                badgeClass = "missed";
+                badgeText = `⚠️ Terlewat (0/${totalPanel})`;
+                subText = `Belum ada input · Ketuk untuk isi data minggu ini`;
+            } else {
+                itemClass += " clickable";
+            }
 
             htmlStatus += `
-                <div class="status-panel-card ${badgeClass}">
-                    <div class="status-panel-title">${lt}</div>
-                    <div class="status-panel-badge">${statusText}</div>
+                <div class="${itemClass}" onclick="isiMingguTerlewat('${wk.startIso}', '${wk.label}')">
+                    <div class="week-item-left">
+                        <span class="week-item-title">Minggu #${idx + 1} · ${wk.label}</span>
+                        <span class="week-item-sub">${subText}</span>
+                    </div>
+                    <span class="week-item-badge ${badgeClass}">${badgeText}</span>
                 </div>
             `;
         });
+
         htmlStatus += `</div></div>`;
         container.innerHTML += htmlStatus;
 
         if(filteredByBulan.length === 0) {
-            container.innerHTML += `<p class="loading-text">Belum ada riwayat pengecekan untuk bulan yang dipilih (${activeGedung}).</p>`;
+            container.innerHTML += `<p class="loading-text">Belum ada riwayat pengecekan untuk ${namaBulan} (${activeGedung}).</p>`;
             return;
         }
 
@@ -964,10 +1120,12 @@
             let itemsInWeek = groupedData[periode];
             itemsInWeek.sort((a, b) => a.lantai.localeCompare(b.lantai, undefined, { numeric: true }));
 
+            const uniqueCheckedCount = new Set(itemsInWeek.map(x => x.lantai)).size;
+
             container.innerHTML += `
                 <div class="week-header">
                     <span>📅 Periode: ${periode}</span>
-                    <span style="font-size: 11px; background: rgba(255,255,255,0.25); padding: 5px 12px; border-radius: 20px;">${itemsInWeek.length} / ${listTargetLantai.length} Selesai</span>
+                    <span style="font-size: 11px; background: rgba(255,255,255,0.25); padding: 5px 12px; border-radius: 20px;">${uniqueCheckedCount} / ${listTargetLantai.length} Panel Selesai</span>
                 </div>
             `;
 
@@ -976,14 +1134,12 @@
                 let jamSimpel = formatJamSimpel(item.jam);
                 let imgElement = item.foto ? `<img src="${item.foto}" class="history-thumb" alt="Foto Panel" onclick="window.open('${item.foto}')" title="Ketuk untuk perbesar foto">` : `<span style="font-size:11px; color:#aaa; font-style:italic; border: 1px dashed #ccc; padding: 20px 10px; text-align:center; display:inline-block; border-radius:8px;">Tanpa Foto</span>`;
                 
-                const isKotor = item.kebersihan.includes("Kotor");
-                const isLampuRusak = item.lampuIndikator.includes("Padam");
-                const isMcbBahaya = item.kondisiMcb !== "Normal & Aman";
+                const temuan = cekApakahAdaTemuan(item);
 
                 container.innerHTML += `
-                    <div class="history-card">
+                    <div class="history-card ${temuan.hasAny ? 'has-issue' : ''}">
                         <div class="history-header">
-                            <span>⚡ ${item.lantai}</span>
+                            <span>⚡ ${item.lantai} ${temuan.hasAny ? '<span style="font-size:11px; background:#ffe4e6; color:#be123c; padding:3px 8px; border-radius:6px; margin-left:6px;">⚠️ Temuan</span>' : ''}</span>
                             <span style="font-weight:600; font-size:12px; color:var(--text-muted); background: #f1f5f9; padding: 4px 10px; border-radius: 8px;">${tglSimpel} - ${jamSimpel} WIB</span>
                         </div>
                         
@@ -994,21 +1150,21 @@
                                         <span>Suhu Panel</span>
                                         <strong>${item.suhuRuangan} °C</strong>
                                     </div>
-                                    <div class="history-item-box" style="${isKotor ? 'background:#fff1f2; border-color:#fecdd3; color:#be123c;' : ''}">
+                                    <div class="history-item-box" style="${temuan.isKotor ? 'background:#fff1f2; border-color:#fecdd3; color:#be123c;' : ''}">
                                         <span>Kebersihan</span>
-                                        <strong style="${isKotor ? 'color:#be123c;' : ''}">${item.kebersihan}</strong>
+                                        <strong style="${temuan.isKotor ? 'color:#be123c;' : ''}">${item.kebersihan}</strong>
                                     </div>
-                                    <div class="history-item-box" style="${isLampuRusak ? 'background:#fff1f2; border-color:#fecdd3; color:#be123c;' : ''}">
+                                    <div class="history-item-box" style="${temuan.isLampuRusak ? 'background:#fff1f2; border-color:#fecdd3; color:#be123c;' : ''}">
                                         <span>Indikator Power</span>
-                                        <strong style="${isLampuRusak ? 'color:#be123c;' : ''}">${item.lampuIndikator}</strong>
+                                        <strong style="${temuan.isLampuRusak ? 'color:#be123c;' : ''}">${item.lampuIndikator}</strong>
                                     </div>
-                                    <div class="history-item-box" style="${isMcbBahaya ? 'background:#fff7ed; border-color:#fed7aa; color:#c2410c;' : ''}">
+                                    <div class="history-item-box" style="${temuan.isMcbBahaya ? 'background:#fff7ed; border-color:#fed7aa; color:#c2410c;' : ''}">
                                         <span>MCB & Kabel</span>
-                                        <strong style="${isMcbBahaya ? 'color:#c2410c;' : ''}">${item.kondisiMcb}</strong>
+                                        <strong style="${temuan.isMcbBahaya ? 'color:#c2410c;' : ''}">${item.kondisiMcb}</strong>
                                     </div>
                                 </div>
 
-                                ${item.keterangan ? `<div style="color: #b91c1c; background: #fee2e2; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size:12px; border: 1px solid #fecaca; margin-top:8px;">⚠️ <b>Kendala:</b> ${item.keterangan}</div>` : ''}
+                                ${temuan.adaKeterangan ? `<div style="color: #b91c1c; background: #fee2e2; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size:12px; border: 1px solid #fecaca; margin-top:8px;">⚠️ <b>Kendala:</b> ${item.keterangan}</div>` : ''}
                             </div>
                             <div>
                                 ${imgElement}
@@ -1020,162 +1176,236 @@
         });
     }
 
-    document.getElementById('formPanel').addEventListener('submit', function(e) {
-        e.preventDefault(); 
-        
-        if(!base64Compressed) { return alert('📸 Harap ambil atau pilih foto dari galeri terlebih dahulu!'); }
-
-        let sdpTarget = document.getElementById('lantai').value;
-        if(!sdpTarget) { return alert('⚠️ Silakan pilih panel SDP terlebih dahulu!'); }
-
-        const btn = document.getElementById('btnSubmit');
-        btn.innerText = "⏳ Sedang menyimpan data ke server...";
-        btn.disabled = true;
-
-        const data = {
-            gedung: activeGedung,
-            tanggal: document.getElementById('tanggal').value,
-            jam: document.getElementById('jam').value,
-            lantai: sdpTarget,
-            suhuRuangan: document.getElementById('suhuRuangan').value,
-            kebersihan: document.getElementById('kebersihan').value,
-            lampuIndikator: document.getElementById('lampuIndikator').value,
-            kondisiMcb: document.getElementById('kondisiMcb').value,
-            keterangan: document.getElementById('keterangan').value,
-            foto: base64Compressed
-        };
-
-        fetch(URL_GOOGLE_SCRIPT, {
+    async function kirimSatuData(payload) {
+        await fetch(URL_GOOGLE_SCRIPT, {
             method: 'POST',
             mode: 'no-cors',
-            body: JSON.stringify(data)
-        })
-        .then(() => {
-            alert(`✅ Berhasil! Data ${activeGedung} (${sdpTarget}) tersimpan.`);
-            document.getElementById('formPanel').reset();
-            setWaktuFormulir(); 
-            document.getElementById('chkUnlock').checked = false;
-            selectedSdpName = "";
-            resetFoto();
-            
-            btn.innerText = "🚀 Simpan Data Panel";
-            btn.disabled = false;
-            
-            document.getElementById('historyContainer').innerHTML = '<p class="loading-text">🔄 Memperbarui riwayat dari server...</p>';
-            setTimeout(loadDataFromServer, 2000);
-        })
-        .catch(error => {
-            alert('❌ Gagal mengirim data. Pastikan ada sinyal internet.');
-            btn.innerText = "🚀 Simpan Data Panel";
-            btn.disabled = false;
+            body: JSON.stringify(payload)
         });
-    });
+    }
 
-    // --- FUNGSI PRINT PDF YANG DIPERBARUI (1 HALAMAN 1 MINGGU) ---
-    function printPDF() {
-        const filterBulan = document.getElementById('filterBulan').value; 
-        if(!filterBulan) return alert('Pilih bulan pada kotak filter terlebih dahulu!');
-        
-        const [tahun, bulan] = filterBulan.split('-');
-        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
-        
-        const printArea = document.getElementById('printArea');
-        printArea.innerHTML = ''; // Kosongkan print area
+    document.getElementById('formPanel').addEventListener('submit', async function(e) {
+        e.preventDefault(); 
 
-        // Ambil data sesuai bulan dan gedung
-        let filteredData = globalData.filter(item => item.gedung === activeGedung && item.tanggal && item.tanggal.startsWith(filterBulan));
-        
-        if (filteredData.length === 0) {
-            printArea.innerHTML = `<h2 style="text-align:center; padding: 50px;">Tidak ada data pengecekan di bulan ini.</h2>`;
-            window.print();
-            return;
+        const btn = document.getElementById('btnSubmit');
+        const def = getDefaultDateAndTime();
+
+        const tgls = Array.from(document.querySelectorAll('.batch-tgl'));
+        const jams = Array.from(document.querySelectorAll('.batch-jam'));
+        const suhus = Array.from(document.querySelectorAll('.batch-suhu'));
+        const kebs = Array.from(document.querySelectorAll('.batch-kebersihan'));
+        const lampus = Array.from(document.querySelectorAll('.batch-lampu'));
+        const mcbs = Array.from(document.querySelectorAll('.batch-mcb'));
+        const kets = Array.from(document.querySelectorAll('.batch-ket'));
+
+        const payloadsToSave = [];
+        const setengahMatang = [];
+
+        currentBatchPanels.forEach((panelName, idx) => {
+            const suhuVal = suhus[idx] ? String(suhus[idx].value).trim() : '';
+            const hasPhoto = Boolean(batchPhotos[panelName]);
+            const tglPanel = (tgls[idx] && tgls[idx].value) ? tgls[idx].value : def.date;
+            const jamPanel = (jams[idx] && jams[idx].value) ? jams[idx].value : def.time;
+
+            if (suhuVal !== '' && hasPhoto) {
+                payloadsToSave.push({
+                    gedung: activeGedung,
+                    tanggal: tglPanel,
+                    jam: jamPanel,
+                    lantai: panelName,
+                    suhuRuangan: suhuVal,
+                    kebersihan: kebs[idx].value,
+                    lampuIndikator: lampus[idx].value,
+                    kondisiMcb: mcbs[idx].value,
+                    keterangan: kets[idx].value,
+                    foto: batchPhotos[panelName]
+                });
+            } else if (suhuVal !== '' || hasPhoto) {
+                setengahMatang.push(panelName);
+            }
+        });
+
+        if (payloadsToSave.length === 0) {
+            if (setengahMatang.length > 0) {
+                return alert(`⚠️ ${setengahMatang.join(', ')} belum lengkap (pastikan Suhu °C terisi dan Bukti Foto sudah dipilih).`);
+            }
+            return alert('⚠️ Isi minimal 1 panel (Suhu °C + Bukti Foto) terlebih dahulu sebelum menyimpan.');
         }
 
-        // Tentukan periode minggu untuk setiap data (agar bisa dikelompokkan)
-        filteredData.forEach(item => { item.periode = getWeekPeriode(item.tanggal); });
-        
-        // Urutkan data berdasarkan tanggal
-        filteredData.sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+        btn.disabled = true;
+        let berhasilCount = 0;
 
-        // Kelompokkan data berdasarkan periode minggu
-        const groupedData = {};
-        const orderedPeriods = [];
+        try {
+            for (let i = 0; i < payloadsToSave.length; i++) {
+                const itemPayload = payloadsToSave[i];
+                btn.innerText = `⏳ Menyimpan ${i + 1} / ${payloadsToSave.length} (${itemPayload.lantai})...`;
+                showToast(`📤 Mengirim ${itemPayload.lantai} (${i + 1} dari ${payloadsToSave.length})...`, 'info', 0);
 
-        filteredData.forEach(item => {
-            if(!groupedData[item.periode]) {
-                groupedData[item.periode] = [];
-                orderedPeriods.push(item.periode);
+                await kirimSatuData(itemPayload);
+                delete batchPhotos[itemPayload.lantai];
+                delete batchDates[itemPayload.lantai];
+                delete batchTimes[itemPayload.lantai];
+                berhasilCount++;
             }
-            groupedData[item.periode].push(item);
+
+            const sisaPesan = setengahMatang.length > 0
+                ? ` (${setengahMatang.join(', ')} belum disimpan karena belum lengkap)`
+                : '';
+
+            showToast(`✅ Berhasil menyimpan ${berhasilCount} panel terinput! Panel lainnya tetap bisa dilanjutkan.${sisaPesan}`, 'success');
+            document.getElementById('chkBatchUnlock').checked = false;
+            renderBatchPanels();
+            document.getElementById('historyContainer').innerHTML = '<p class="loading-text">🔄 Memperbarui riwayat dari server...</p>';
+            setTimeout(loadDataFromServer, 2500);
+        } catch (err) {
+            showToast(`❌ Terhenti di panel ke-${berhasilCount + 1}. Periksa koneksi internet lalu coba lagi.`, 'error');
+        } finally {
+            btn.disabled = false;
+            updateBatchReadyCounter();
+        }
+    });
+
+    // --- FUNGSI PRINT PDF (3 MINGGU = 1 KERTAS) ---
+    function buildSingleWeekBlockHTML(wk, weekNumber, groupedData, listTargetLantai) {
+        const periode = wk.label;
+        const itemsInWeek = (groupedData[periode] || []).slice();
+        itemsInWeek.sort((a, b) => {
+            const cmpTgl = a.tanggal.localeCompare(b.tanggal);
+            if (cmpTgl !== 0) return cmpTgl;
+            return a.lantai.localeCompare(b.lantai, undefined, { numeric: true });
         });
 
-        // Loop untuk membuat halaman kertas (1 minggu = 1 halaman)
-        orderedPeriods.forEach((periode) => {
-            let itemsInWeek = groupedData[periode];
-            // Urutkan berdasarkan lantai
-            itemsInWeek.sort((a, b) => a.lantai.localeCompare(b.lantai, undefined, { numeric: true }));
+        const uniqueCheckedCount = new Set(itemsInWeek.map(x => x.lantai)).size;
+        const isKosong = itemsInWeek.length === 0;
+        const isLengkap = uniqueCheckedCount >= listTargetLantai.length;
 
-            // Buat kontainer untuk halaman (memaksa page break)
-            let pageDiv = document.createElement('div');
-            pageDiv.className = 'print-page';
+        const statusMingguLabel = isKosong
+            ? "⚠️ BELUM ADA DATA TERINPUT"
+            : (isLengkap ? "✅ LENGKAP" : "⚡ BELUM LENGKAP");
 
-            // Template HTML untuk Header dan Tabel per Minggu
-            let pageHTML = `
-                <div class="print-header">
-                    <h2>RS HERMINA SOLO</h2>
-                    <h2>LAPORAN PEMERIKSAAN PANEL SDP - ${activeGedung.toUpperCase()}</h2>
-                    <h3>Bulan: ${namaBulan} | Periode Minggu: ${periode}</h3>
+        const totalTemuan = itemsInWeek.filter(x => cekApakahAdaTemuan(x).hasAny).length;
+
+        let blockHTML = `
+            <div class="print-week-block">
+                <div class="print-summary-bar ${isKosong ? 'empty-week' : ''}">
+                    <span>Minggu #${weekNumber} (${periode}) · ${statusMingguLabel} (${uniqueCheckedCount}/${listTargetLantai.length} Panel)</span>
+                    <span>${isKosong ? 'Belum ada input pada minggu ini' : (totalTemuan > 0 ? 'Temuan: ' + totalTemuan + ' Panel' : 'Semua Normal')}</span>
                 </div>
+        `;
+
+        if (isKosong) {
+            blockHTML += `
+                <div class="print-empty-box">
+                    <strong>TIDAK ADA DATA PENGECEKAN TERINPUT PADA MINGGU #${weekNumber} (${periode})</strong>
+                </div>
+            `;
+        } else {
+            blockHTML += `
                 <table class="print-table">
                     <thead>
                         <tr>
-                            <th style="width: 12%;">Tgl & Jam</th>
-                            <th style="width: 15%;">Panel SDP</th>
-                            <th style="width: 8%;">Suhu</th>
+                            <th style="width: 11%;">Tgl & Jam</th>
+                            <th style="width: 14%;">Panel SDP</th>
+                            <th style="width: 7%;">Suhu</th>
                             <th style="width: 12%;">Kebersihan</th>
                             <th style="width: 15%;">Lampu Indikator</th>
                             <th style="width: 15%;">MCB & Kabel</th>
-                            <th style="width: 13%;">Keterangan</th>
+                            <th style="width: 18%;">Keterangan</th>
                             <th style="width: 10%;">Foto</th>
                         </tr>
                     </thead>
                     <tbody>
             `;
 
-            // Masukkan data per baris
             itemsInWeek.forEach(item => {
-                let jamSimpel = formatJamSimpel(item.jam);
-                let tglSimpel = formatTglSimpel(item.tanggal);
-                let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
+                const jamSimpel = formatJamSimpel(item.jam);
+                const tglSimpel = formatTglSimpel(item.tanggal);
+                const imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '-';
+                const temuan = cekApakahAdaTemuan(item);
+                const catatanTeks = temuan.adaKeterangan ? item.keterangan.trim() : "Normal dan aman";
 
-                pageHTML += `
-                    <tr>
-                        <td>${tglSimpel}<br>${jamSimpel}</td>
+                blockHTML += `
+                    <tr class="${temuan.hasAny ? 'row-issue' : ''}">
+                        <td>${tglSimpel} ${jamSimpel}</td>
                         <td style="font-weight:bold; text-align:left;">${item.lantai}</td>
                         <td>${item.suhuRuangan}°C</td>
-                        <td>${item.kebersihan}</td>
-                        <td>${item.lampuIndikator}</td>
-                        <td>${item.kondisiMcb}</td>
-                        <td>${item.keterangan || '-'}</td>
+                        <td style="${temuan.isKotor ? 'color:#be123c; font-weight:bold;' : ''}">${item.kebersihan}</td>
+                        <td style="${temuan.isLampuRusak ? 'color:#be123c; font-weight:bold;' : ''}">${item.lampuIndikator}</td>
+                        <td style="${temuan.isMcbBahaya ? 'color:#c2410c; font-weight:bold;' : ''}">${item.kondisiMcb}</td>
+                        <td style="text-align:left; ${temuan.adaKeterangan ? 'color:#b91c1c; font-weight:bold;' : ''}">${catatanTeks}</td>
                         <td>${imgTag}</td>
                     </tr>
                 `;
             });
 
-            pageHTML += `
+            blockHTML += `
                     </tbody>
                 </table>
             `;
+        }
+
+        blockHTML += `</div>`;
+        return blockHTML;
+    }
+
+    function printPDF() {
+        const filterBulan = document.getElementById('filterBulan').value; 
+        if(!filterBulan) return alert('Pilih bulan pada kotak filter terlebih dahulu!');
+        
+        const [tahun, bulan] = filterBulan.split('-');
+        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+        const listTargetLantai = (activeGedung === "Gedung Lama") ? listLantaiGdLama : listLantaiGdBaru;
+        
+        const printArea = document.getElementById('printArea');
+        printArea.innerHTML = '';
+
+        const filteredData = getDataForMonthBySundayOwner(activeGedung, filterBulan);
+
+        const groupedData = {};
+        filteredData.forEach(item => {
+            const periode = getWeekPeriode(item.tanggal);
+            if (!groupedData[periode]) groupedData[periode] = [];
+            groupedData[periode].push(item);
+        });
+
+        const allWeeksInMonth = getAllWeeksInMonth(filterBulan);
+        const WEEKS_PER_SHEET = 3;
+
+        for (let startIdx = 0; startIdx < allWeeksInMonth.length; startIdx += WEEKS_PER_SHEET) {
+            const chunk = allWeeksInMonth.slice(startIdx, startIdx + WEEKS_PER_SHEET);
+            const firstWeekNum = startIdx + 1;
+            const lastWeekNum = startIdx + chunk.length;
+            const rentangMingguJudul = firstWeekNum === lastWeekNum
+                ? `Minggu #${firstWeekNum}`
+                : `Minggu #${firstWeekNum} s/d #${lastWeekNum}`;
+
+            const pageDiv = document.createElement('div');
+            pageDiv.className = 'print-page';
+
+            let pageHTML = `
+                <div class="print-sheet-header">
+                    <h2>RS HERMINA SOLO - UNIT PEMELIHARAAN SARANA RUMAH SAKIT (UPSRS)</h2>
+                    <h2>LAPORAN PEMERIKSAAN PANEL SDP - ${activeGedung.toUpperCase()}</h2>
+                    <h3>Bulan: ${namaBulan} | ${rentangMingguJudul}</h3>
+                </div>
+            `;
+
+            chunk.forEach((wk, offsetIdx) => {
+                pageHTML += buildSingleWeekBlockHTML(wk, startIdx + offsetIdx + 1, groupedData, listTargetLantai);
+            });
 
             pageDiv.innerHTML = pageHTML;
             printArea.appendChild(pageDiv);
-        });
+        }
 
-        // Buka dialog print
         window.print();
     }
 
-    window.onload = loadDataFromServer;
+    window.onload = function() {
+        setFilterBulanDefault();
+        renderBatchPanels();
+        loadDataFromServer();
+    };
 </script>
 </body>
 </html>
